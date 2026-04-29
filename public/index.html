@@ -4,21 +4,113 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Incencios - Tachira</title>
 
-  
-  <link rel="stylesheet" href="./styles/leaflet.css">
+  <link rel="shortcut icon" href="./assets/images/fire_low_resolution.png" type="image/x-icon">
+  <title>Incendios - Tachira</title>
+
+  <link rel="stylesheet" href="./styles/reset.css">
   <link rel="stylesheet" href="./styles/style.css">
+  <link rel="stylesheet" href="./styles/index.css">
 </head>
 
 <body>
-  <div class="map" id="map">
 
-  </div>
+  <header class="cnt-header">
+    <h2 class="title-header">Fire Statistics</h2>
+    <nav class="cnt-nav-pages">
+      <ul class="cnt-links">
+        <li><a href="./index.html">Planteamiento</a></li>
+        <li><a href="./pages/data_source.html">Datos</a></li>
+        <li><a href="./pages/demo_map.html">DEMO</a></li>
+      </ul>
+    </nav>
+  </header>
 
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
-    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-  <script src="./src/generated_map.js"></script>
+  <aside class="cnt-aside">
+    <nav class="cnt-nav-aside">
+      <ul class="nav-list">
+        <li><a href="#idea">Inicio</a></li>
+        <li><a href="#stack">Stack</a></li>
+        <li><a href="#processes">Procesos</a></li>
+      </ul>
+    </nav>
+  </aside>
+  
+  <main class="cnt-main">
+    <section class="cnt-idea" id="idea">
+      <h1>Planteamiento</h1>
+      <p>
+        Fire Statistics sera una web donde se podra visualizar en tiempo real los incendios en todo el Estado Táchira, ademas de poder generar estadisticas de todos los incendios desde el año 2000. Este proyecto busca poder ofrecer al los residentes de este estado datos confiables sobre los incendios, principalmente en epoca de sequia, ademas de tener un constante tracker de la temperatura ambiente y las estadisticas de esta misma. todo esto se mostrara en un mapa de calor junto a las limitaciones geograficas del estado Táchira
+      </p>
+    </section>
+
+    <section class="cnt-stack" id="stack">
+      <h2>Stack</h2>
+      <article class="stack-card">
+        <h3>Front-End</h3>
+        <div class="cnt-tech-icons">
+          <img src="./assets/images/html-5.png" alt="HTML5">
+          <img src="./assets/images/css-3.png" alt="CSS3">
+          <img src="./assets/images/js.png" alt="JavaScript">
+        </div>
+      </article>
+  
+      <article class="stack-card">
+        <h3>Back-End</h3>
+        <div class="cnt-tech-icons">
+          <img src="./assets/images/nodejs.png" alt="Node.js">
+        </div>
+      </article>
+  
+      <article class="stack-card">
+        <h3>Base de Datos</h3>
+        <div class="cnt-tech-icons">
+          <img src="./assets/images/postgre_sql.png" alt="PostgreSQL">
+          <img src="./assets/images/postgis.png" alt="PostGIS">
+        </div>
+      </article>
+    </section>
+
+    <section class="cnt-processes" id="processes">
+      <h2>Procesos</h2>
+      <p>El sistema contara de multiplos procesos, estos son los 4 más importantes:</p>
+      <ul class="cnt-list-p">
+        <li>Visualización de incendios y temperatura ambiente en tiempo real</li>
+        <li>Generación de Estadisticas con datos desde el año 2000</li>
+        <li>Generación de reportes por Municipio - Parroquia - Sector</li>
+        <li>Posibilidad de recibir una Alerta cuando se genere un Incendio en su localidad</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer class="footer-main">
+    <div class="cnt-ftr">
+      <div class="footer-grid">
+        <div class="footer-info">
+          <h4>Fire Statistics Táchira</h4>
+          <p>Proyecto de Ingeniería de Sistemas - 5to Semestre</p>
+          <p>UNEFA San Cristóbal</p>
+        </div>
+        <div>
+          <h5>Fuentes de Datos</h5>
+          <ul class="footer-list">
+            <li>NASA FIRMS (MODIS/VIIRS)</li>
+            <li>HDX / OCHA Venezuela</li>
+            <li>OpenStreetMap</li>
+          </ul>
+        </div>
+        <div class="footer-author">
+          <h5>Desarrollado por:</h5>
+          <p>Anthony Zambrano</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Fire Statistics</p>
+      </div>
+    </div>
+  </footer>
+
 </body>
 
 </html>

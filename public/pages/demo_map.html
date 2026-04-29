@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="shortcut icon" href="../assets/images/fire_low_resolution.png" type="image/x-icon">
+  <title>Incendios - Tachira | DEMO</title>
+
+  <link rel="stylesheet" href="../styles/leaflet.css">
+  <link rel="stylesheet" href="../styles/reset.css">
+  <link rel="stylesheet" href="../styles/style.css">
+  <link rel="stylesheet" href="../styles/map_styles.css">
+</head>
+
+<body>
+  <header class="cnt-header">
+    <div class="cnt-logo">
+      <h2 class="title-header">Fire Statistics</h2>
+    </div>
+    <nav class="cnt-nav-pages">
+      <ul class="cnt-links">
+        <li><a href="../index.html">Planteamiento</a></li>
+        <li><a href="./data_source.html">Datos</a></li>
+        <li><a href="./demo_map.html">DEMO</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="layout-map-container">
+    <aside class="cnt-aside-map">
+      <button id="vzla" class="btn-map" type="button">Venezuela</button>
+      <button id="edo_vzla" class="btn-map" type="button">Estados de Venezuela</button>
+      <button id="mun_vzla" class="btn-map" type="button">Municipios de Venezuela</button>
+      <button id="prq_vzla" class="btn-map" type="button">Parroquias de Venezuela</button>
+      <button id="mun_tch" class="btn-map" type="button">Municipios - Estado Táchira</button>
+      <button id="prq_tch" class="btn-map" type="button">Parroquias - Estado Táchira</button>
+      <button id="prq_sc" class="btn-map" type="button">Parroquias - San Cristobal</button>
+      <button id="inc" class="btn-map" type="button">Incendios</button>
+    </aside>
+
+    <main class="cnt-map-wrapper">
+      <div class="map" id="map"></div>
+    </main>
+  </div>
+
+  <footer class="footer-main">
+    <div class="cnt-ftr">
+      <div class="footer-grid">
+        <div>
+          <h4>Fire Statistics Táchira</h4>
+          <p>Proyecto de Ingeniería de Sistemas - 5to Semestre</p>
+          <p>UNEFA San Cristóbal</p>
+        </div>
+        <div>
+          <h5>Fuentes de Datos</h5>
+          <ul class="footer-list">
+            <li>NASA FIRMS (MODIS/VIIRS)</li>
+            <li>HDX / OCHA Venezuela</li>
+            <li>OpenStreetMap</li>
+          </ul>
+        </div>
+        <div>
+          <h5>Desarrollado por:</h5>
+          <p>Anthony Zambrano</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Fire Statistics</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="../src/generated_map.js"></script>
+</body>
+
+</html>

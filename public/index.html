@@ -9,108 +9,238 @@
   <title>Incendios - Tachira</title>
 
   <link rel="stylesheet" href="./styles/reset.css">
-  <link rel="stylesheet" href="./styles/style.css">
-  <link rel="stylesheet" href="./styles/index.css">
+  <link rel="stylesheet" href="./styles/hub.css">
 </head>
 
 <body>
+  <div class="hero_section" id="hero__section">
+  </div>
 
-  <header class="cnt-header">
-    <h2 class="title-header">Fire Statistics</h2>
-    <nav class="cnt-nav-pages">
-      <ul class="cnt-links">
-        <li><a href="./index.html">Planteamiento</a></li>
-        <li><a href="./pages/data_source.html">Datos</a></li>
-        <li><a href="./pages/demo_map.html">DEMO</a></li>
-      </ul>
-    </nav>
+  <header class="header" id="HEADER">
+    <div class="header__wrapper">
+      <nav class="header__nav">
+        <div class="header__brand">
+          <img class="header__logo" src="./assets/images/fire.png" alt="">
+          <a class="header__link brand__link" data-target="HUB" href="#HEADER">Incendios Venezuela</a>
+        </div>
+        <ul class="header__menu">
+          <li class="header__item">
+            <a class="header__link" data-target="MAP" href="#HEADER">Monitor en Vivo</a>
+          </li>
+          <li class="header__item">
+            <a class="header__link" data-target="STATS" href="#HEADER">Estadisticas</a>
+          </li>
+          <li class="header__item">
+            <a class="header__link" data-target="RESOURCE" href="#HEADER">Recursos</a>
+          </li>
+        </ul>
+      </nav>
+      <div class="header__action">
+        <button class="btn btn--primary">Recibir Alerta</button>
+      </div>
+    </div>
   </header>
 
-  <aside class="cnt-aside">
-    <nav class="cnt-nav-aside">
-      <ul class="nav-list">
-        <li><a href="#idea">Inicio</a></li>
-        <li><a href="#stack">Stack</a></li>
-        <li><a href="#processes">Procesos</a></li>
-      </ul>
-    </nav>
-  </aside>
-  
-  <main class="cnt-main">
-    <section class="cnt-idea" id="idea">
-      <h1>Planteamiento</h1>
-      <p>
-        Fire Statistics sera una web donde se podra visualizar en tiempo real los incendios en todo el Estado Táchira, ademas de poder generar estadisticas de todos los incendios desde el año 2000. Este proyecto busca poder ofrecer al los residentes de este estado datos confiables sobre los incendios, principalmente en epoca de sequia, ademas de tener un constante tracker de la temperatura ambiente y las estadisticas de esta misma. todo esto se mostrara en un mapa de calor junto a las limitaciones geograficas del estado Táchira
-      </p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <main class="page" id="HUB">
+
+    <section class="hero__text">
+      <h2 class="hero__eyebrow">🔴 428 focos de calor detectados en las últimas 24h</h2>
+      <h1 class="hero__title">Monitor de Incendios Activos</h1>
+      <h3 class="hero__description">Lorem ipsum dolor sit amet consectetur adipisicing elit. Odio eveniet quam illum incidunt, blanditiis nihil, ducimus voluptas error magni libero asperiores ullam voluptates adipisci, veniam </h3>
+      <div class="hero__button">
+        <button class="btn btn--primary">Monitor en Vivo</button>
+        <button class="btn  btn--secondary">Ver Estadisticas</button>
+      </div>
     </section>
 
-    <section class="cnt-stack" id="stack">
-      <h2>Stack</h2>
-      <article class="stack-card">
-        <h3>Front-End</h3>
-        <div class="cnt-tech-icons">
-          <img src="./assets/images/html-5.png" alt="HTML5">
-          <img src="./assets/images/css-3.png" alt="CSS3">
-          <img src="./assets/images/js.png" alt="JavaScript">
+
+
+  <!--
+    <section class="map__section">
+      <div class="map__overlay"></div>
+      <div class="map__info">
+        <h2 class="map__title">Explora mapa interactivo</h2>
+        <p class="map__text">Lorem ipsum dolor sit amet consectetur, adipisicing elit. Amet
+necessitatibus, repellendus reiciendis Voltiptatem illum optio.</p>
+        <button class="btn btn--white">Abrir Mapa Completo</button>
+      </div>
+    </section>
+  -->
+
+    
+    <div class="map__cnt">
+      <section class="map__section">
+        <header class="map__header">
+          <div>
+            <img src="" alt="">
+            <h3>Monitor en Vivo</h3>
+          </div>
+          <p>Ultima Actualización: <span>15 min</span></p>
+        </header>
+        <div class="map__example-cnt">
+          <div class="map__example"></div>
+          <article class="map__data-states">
+            <h3 class="map__data-title">Focos Activso (Top 3 Estados)</h3>
+            <div class="map__data-ctn-states">
+              <div class="map__data-state">
+                <span class="map__data-state">Example 1</span>
+                <span class="map__data-inc">100</span>
+              </div>
+              <div class="map__data-state">
+                <span class="map__data-state">Example 2</span>
+                <span class="map__data-inc">50</span>
+              </div>
+              <div class="map__data-state">
+                <span class="map__data-state">Example 3</span>
+                <span class="map__data-inc">0</span>
+              </div>
+            </div>
+          </article>
         </div>
+      </section>
+    </div>
+
+
+    <section class="info__section">
+      <div class="info__cntTitle">
+        <h2 class="info__title">Recursos</h2>
+      </div>
+
+      <article class="card">
+        <figure class="card__figure">
+          <img class="card__img" src="./assets/images/card_1.avif" alt="">
+        </figure>
+        <section class="card__body">
+          <h2 class="card__title">¿Como se genera un incendio?</h2>
+          <p class="card__text">Lorem ipsum dolor siffamet, consectetur
+adipiscing elit. Sed do eiusmod tempor
+incididunt ut labore.</p>
+          <a class="card__link">Leer más &rarr;</a>
+        </section>
       </article>
-  
-      <article class="stack-card">
-        <h3>Back-End</h3>
-        <div class="cnt-tech-icons">
-          <img src="./assets/images/nodejs.png" alt="Node.js">
-        </div>
+      <article class="card">
+        <figure class="card__figure">
+          <img class="card__img" src="" alt="">
+        </figure>
+        <section class="card__body">
+          <h2 class="card__title">Como actuar ante un incendio</h2>
+          <p class="card__text">Lorem ipsum dolor siffamet, consectetur
+adipiscing elit. Sed do eiusmod tempor
+incididunt ut labore.</p>
+          <a class="card__link">Leer más &rarr;</a>
+        </section>
       </article>
-  
-      <article class="stack-card">
-        <h3>Base de Datos</h3>
-        <div class="cnt-tech-icons">
-          <img src="./assets/images/postgre_sql.png" alt="PostgreSQL">
-          <img src="./assets/images/postgis.png" alt="PostGIS">
-        </div>
+      <article class="card">
+        <figure class="card__figure">
+          <img class="card__img" src="" alt="">
+        </figure>
+        <section class="card__body">
+          <h2 class="card__title">Protocolo de los bomberos</h2>
+          <p class="card__text">Lorem ipsum dolor siffamet, consectetur
+adipiscing elit. Sed do eiusmod tempor
+incididunt ut labore.</p>
+          <a class="card__link">Leer más &rarr;</a>
+        </section>
       </article>
     </section>
-
-    <section class="cnt-processes" id="processes">
-      <h2>Procesos</h2>
-      <p>El sistema contara de multiplos procesos, estos son los 4 más importantes:</p>
-      <ul class="cnt-list-p">
-        <li>Visualización de incendios y temperatura ambiente en tiempo real</li>
-        <li>Generación de Estadisticas con datos desde el año 2000</li>
-        <li>Generación de reportes por Municipio - Parroquia - Sector</li>
-        <li>Posibilidad de recibir una Alerta cuando se genere un Incendio en su localidad</li>
-      </ul>
-    </section>
-
+    
   </main>
 
-  <footer class="footer-main">
-    <div class="cnt-ftr">
-      <div class="footer-grid">
-        <div class="footer-info">
-          <h4>Fire Statistics Táchira</h4>
-          <p>Proyecto de Ingeniería de Sistemas - 5to Semestre</p>
-          <p>UNEFA San Cristóbal</p>
-        </div>
-        <div>
-          <h5>Fuentes de Datos</h5>
-          <ul class="footer-list">
-            <li>NASA FIRMS (MODIS/VIIRS)</li>
-            <li>HDX / OCHA Venezuela</li>
-            <li>OpenStreetMap</li>
-          </ul>
-        </div>
-        <div class="footer-author">
-          <h5>Desarrollado por:</h5>
-          <p>Anthony Zambrano</p>
-        </div>
+
+
+
+  <div class="display--none page" id="MAP">
+
+  </div>
+
+
+  <div class="display--none page" id="STATS">
+    
+  </div>
+
+  <div class="display--none page" id="RESOURCE"></div>
+
+
+
+
+
+
+
+
+
+
+
+  
+  <footer class="footer__section">
+    <div class="footer__cnt">
+      <div class="footer__info">
+        <section class="footer-cnt__title">
+          <h3 class="footer__title">Incendios Venezuela</h3>
+          <p class="footer__text">Lorem ipsum dolor sit, amet consectetur adipisicing elit. Rerum delectus nesciunt </p>
+        </section>
+        <nav class="footer___nav">
+          <div class="footer-cnt__nav1">
+            <h4 class="footer-nav__title">Plataforma</h4>
+            <ul class="footer__links">
+              <li class="footer__link"><a href="">Mapa<a href=""></a></li>
+              <li class="footer__link"><a href="">Estadisticas<a href=""></a></li>
+            </ul>
+          </div>
+          <div class="footer-cnt__nav1">
+            <h4 class="footer-nav__title">Recursos</h4>
+            <ul class="footer__links">
+              <li class="footer__link"><a href="">¿Como se genera un incendio?<a href=""></a></li>
+              <li class="footer__link"><a href="">Que hacer ante un incendio?<a href=""></a></li>
+              <li class="footer__link"><a href="">Protocolo de Prevencion<a href=""></a></li>
+            </ul>
+          </div>
+        </nav>
       </div>
-      <div class="footer-bottom">
-        <p>&copy; 2026 Fire Statistics</p>
-      </div>
+      <hr>
+      <article class="footer__branding">
+        <small class="footer__copy">
+          &copy 2026 Geo Fuego. Todos los derechos reservados.
+        </small>
+      </article>
     </div>
   </footer>
 
 </body>
+
+<script src="./src/main.js"></script>
 
 </html>

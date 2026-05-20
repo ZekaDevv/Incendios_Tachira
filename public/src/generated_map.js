@@ -1,12 +1,3 @@
-const btn_vzla = document.getElementById("vzla");
-const btn_edo_vzla = document.getElementById("edo_vzla");
-const btn_mun_vzla = document.getElementById("mun_vzla");
-const btn_prq_vzla = document.getElementById("prq_vzla");
-const btn_mcp_tch = document.getElementById("mun_tch");
-const btn_prq_tch = document.getElementById("prq_tch");
-const btn_prq_sc = document.getElementById("prq_sc");
-const inc = document.getElementById("inc");
-
 const map = L.map("map").setView([7.762, -72.23], 10);
 
 var Stadia_AlidadeSatellite = L.tileLayer(
@@ -90,14 +81,6 @@ map.on('click', function(e) {
   }
 })
 
-btn_vzla.addEventListener("click", () => addGeoJson("venezuela"));
-btn_edo_vzla.addEventListener("click", () => addGeoJson("estados_venezuela"));
-btn_mun_vzla.addEventListener("click", () => addGeoJson("municipios_venezuela"));
-btn_prq_vzla.addEventListener("click", () => addGeoJson("parroquias_venezuela"));
-btn_mcp_tch.addEventListener("click", () => addGeoJson("municipios_tachira"));
-btn_prq_tch.addEventListener("click", () => addGeoJson("parroquias_tachira"));
-btn_prq_sc.addEventListener("click", () => addGeoJson("parroquias_sc"));
-
 
 let dataJson = undefined;
 
@@ -109,6 +92,7 @@ function getJsonMarkers() {
     .then((data) => {
       dataJson = csvToJson(data);
       addMarkersToMap(dataJson);
+      console.log(dataJson)
     })
     .catch((error) => console.log(error));
 }
@@ -140,10 +124,9 @@ function addMarkersToMap(data) {
     color: '#ff1500',     
     fillColor: '#ff1500',  
     fillOpacity: 0.8,     
-    radius: 10        
+    radius: 5       
 }).addTo(map);
   });
 }
 
 
-inc.addEventListener("click", getJsonMarkers);

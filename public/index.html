@@ -11,6 +11,8 @@
   <link rel="stylesheet" href="./styles/reset.css">
   <link rel="stylesheet" href="./styles/style.css">
   <link rel="stylesheet" href="./styles/hub.css">
+  <link rel="stylesheet" href="./styles/leaflet.css">
+  <link rel="stylesheet" href="./styles/map.css">
 </head>
 
 <body>
@@ -76,7 +78,7 @@
 
 
 
-  <main class="page" id="HUB">
+  <main class="page display--none" id="HUB">
 
     <section class="hero__text">
       <h2 class="hero__eyebrow">🔴 428 focos de calor detectados en las últimas 24h</h2>
@@ -103,7 +105,7 @@ necessitatibus, repellendus reiciendis Voltiptatem illum optio.</p>
   -->
 
     
-    <div class="map__cnt">
+    <div class="map__cnt-hub">
       <section class="map__section">
         <header class="map__header">
           <div>
@@ -114,7 +116,7 @@ necessitatibus, repellendus reiciendis Voltiptatem illum optio.</p>
         </header>
         <div class="map__example-cnt">
           <div class="map__example"></div>
-          <article class="map__data-states">
+          <article class="map__datamap__tile-bottom-states">
             <h3 class="map__data-title">Focos Activso (Top 3 Estados)</h3>
             <div class="map__data-ctn-states">
               <div class="map__data-state">
@@ -147,9 +149,7 @@ necessitatibus, repellendus reiciendis Voltiptatem illum optio.</p>
         </figure>
         <section class="card__body">
           <h2 class="card__title">¿Como se genera un incendio?</h2>
-          <p class="card__text">Lorem ipsum dolor siffamet, consectetur
-adipiscing elit. Sed do eiusmod tempor
-incididunt ut labore.</p>
+          <p class="card__text">Lorem ipsum dolor siffamet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.</p>
           <a class="card__link">Leer más &rarr;</a>
         </section>
       </article>
@@ -159,9 +159,7 @@ incididunt ut labore.</p>
         </figure>
         <section class="card__body">
           <h2 class="card__title">Como actuar ante un incendio</h2>
-          <p class="card__text">Lorem ipsum dolor siffamet, consectetur
-adipiscing elit. Sed do eiusmod tempor
-incididunt ut labore.</p>
+          <p class="card__text">Lorem ipsum dolor siffamet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.</p>
           <a class="card__link">Leer más &rarr;</a>
         </section>
       </article>
@@ -171,9 +169,7 @@ incididunt ut labore.</p>
         </figure>
         <section class="card__body">
           <h2 class="card__title">Protocolo de los bomberos</h2>
-          <p class="card__text">Lorem ipsum dolor siffamet, consectetur
-adipiscing elit. Sed do eiusmod tempor
-incididunt ut labore.</p>
+          <p class="card__text">Lorem ipsum dolor siffamet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.</p>
           <a class="card__link">Leer más &rarr;</a>
         </section>
       </article>
@@ -184,8 +180,30 @@ incididunt ut labore.</p>
 
 
 
-  <div class="display--none page" id="MAP">
+  <div class=" page " id="MAP">
+    <div id="map" class="map">
 
+    </div>
+    <section class="map__utilities">
+      <h2 class="map__utitlties-title">Utilidades</h2>
+      <ul class="map__scale">
+        <li class="map__scale-item"><span class="map__scale-circle map__scale-circle--low"></span> Ultimas 24 horas</li>
+        <li class="map__scale-item"><span class="map__scale-circle map__scale-circle--mid"></span> 1 - 2 Dias</li>
+        <li class="map__scale-item"><span class="map__scale-circle map__scale-circle--hg"></span> 3 - 5 Dias atras</li>
+      </ul>
+      <div class="map__tiles">
+        <button class="map__tile-bottom">Vista satelital</button>
+        <button class="map__tile-bottom">Vista Vial</button>
+        <button class="map__tile-bottom">Vista topografica</button>
+      </div>
+    </section>
+
+    <section class="map__geography">
+      <button class="map__geography-bottom">Regiones</button>
+      <button class="map__geography-bottom">Estados</button>
+      <button class="map__geography-bottom">Municipios</button>
+      <button class="map__geography-bottom">Parroquias</button>
+    </section>
   </div>
 
 
@@ -211,7 +229,7 @@ incididunt ut labore.</p>
 
 
   
-  <footer class="footer__section">
+  <footer class="footer__section" id="FOOTER">
     <div class="footer__cnt">
       <div class="footer__info">
         <section class="footer-cnt__title">
@@ -247,7 +265,11 @@ incididunt ut labore.</p>
 
 </body>
 
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""></script>
 <script type="module" src="./src/constants.js"></script>
 <script type="module" src="./src/main.js"></script>
+<script type="module" src="./src/map.js"></script>
 
 </html>

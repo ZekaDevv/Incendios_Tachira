@@ -1,5 +1,5 @@
 import { $LINK_NAV, STYLE_DISABLE_PAGE } from './constants.js';
-
+import { map } from './map.js';
 
 function SPA () {
   let currentPage = document.querySelector('.page:not(.display--none)')
@@ -10,6 +10,17 @@ function SPA () {
     currentPage.classList.add(STYLE_DISABLE_PAGE)
     selectedPage.classList.remove(STYLE_DISABLE_PAGE)
   
+    if (selectedPage.id === 'MAP') {
+      let a = document.getElementById('HEADER')
+      let b = document.getElementById('FOOTER')
+      a.classList.add(STYLE_DISABLE_PAGE)
+      b.classList.add(STYLE_DISABLE_PAGE)
+
+      setTimeout(() => {
+        map.invalidateSize()
+      }, 0)
+    }
+
     currentPage = selectedPage
   }
   

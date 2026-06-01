@@ -1,34 +1,4 @@
-/* 
-- Creacion del mapa
-- Agregar el tileset
-- Cargar GeoJson
-- Agregar GeoJson al mapa
-  - Agregar los layers y los estilos de los layers, ademas de agregar la info del la zona geografica
-  - Evento para detectar el click fuera del mapa y reinciar el layer
-- Extraer informacion (incendios) (CSV) de la NASA
-- Transformar CSV to JSON
-- Agregar Markers (incendios) al mapa
-  - Agregarle estilo
-
-
-- Cambio multiple de los tileset
-- Cambio del estilo de los incendios dependiendo de su antiguedad
-- Informacion del los Markers
-*/
-
-
-/*
-  - APRENDER CORRECTAMENTE COM FUNCIONANA LAS CONSULTAS A LA API DESDE EL FRON Y MANEJAR TODA LA PARTE DE JS CORRECTAMENTE
-  - AGREGAR LAS FUNCIONALIDADES RESTANTES DEL MAPA
-  - AGREGAR MINIMO TAMAÑO PARA CADA INCENDIO E INFORMACIÓÑ DE ESTE 
-  - A NIVEL DE FRONT ESTILOS, AGREGAR EL MENU DE HAMBURGUESA Y TERMINAR DE DETALLAR LA PARTE DE LAS OPCIONES
-  - TERMINAR HUB
-  - CREACION DE BASE DE DATOS
-  - CREACION DE BACK
-  - ESTADITICAS
-
-*/
-
+import { FORMAT_REQUEST, MARKERS_FIRE_COLOR } from './constants.js';
 
 // ! Creación del mapa y su tile por defecto
 
@@ -45,41 +15,45 @@ var Stadia_AlidadeSatellite = L.tileLayer(
   ).addTo(map);
 
 
-// ! Obtener el geoJson de las delimitaciones geograficas
-// !! Refactorizar correctamente y manejar la paticion correctamente.
+  
+// ! Función utilitaria para las request
+  
+  
+const request = async (url, format) => {
+  const response = await fetch(url);
+    
+  if (!response.ok) throw new Error(`HTTP Error ${response.status}`)
 
+  const data = await response[format]();
+  return data;
+}
+
+  
+// ! Obtener el geoJson de las delimitaciones geograficas
+  
 const geoJsonCache = {};
 let stateLayer = null;
 
-function getGeoJson(path) {
+async function getGeoJson(path) {
   if (stateLayer === path) return;
-dataJson
+  if (geoJsonCache.hasOwnProperty(path)) return geoJsonCache[path];
+
   stateLayer = path;
 
-  if (geoJsonCache.hasOwnProperty(path)) {
-    loadGeojsonLayer(geoJsonCache[path]);
-    return
-  } 
-
-  fetch(`./assets/geojson/${path}.json`)
-    .then((response) => response.json())
-    .then((data) => {
-    geoJsonCache[path] = data;
-    loadGeojsonLayer(data)
-  })
-  .catch((error) => {
-    console.log(error);
-    stateLayer = null;
-  });
+  const data = await request(`./assets/geojson/${path}.json`, FORMAT_REQUEST.JSON);
+  geoJsonCache[path] = data;
+    
+  return data;
 }
 
 
 
+// ! Cargar el geoJson al mapa
 
+let geojsonLayer = undefined;
+let layerSelected = undefined
 
 function loadGeojsonLayer(data) {
-  let geojsonLayer = undefined;
-  let layerSelected = undefined
 
   if (geojsonLayer) map.removeLayer(geojsonLayer);
 
@@ -126,26 +100,20 @@ function loadGeojsonLayer(data) {
 
     }
   }).addTo(map);
+
   map.on('click', function(e) {
     resetStyleLayer();
   })
 
 }
 
-
+// ! Obtener los datos de los incendios de la NASA
 
 let dataJson = undefined;
 
-function getDataFire() {
-  fetch(
-    "https://firms.modaps.eosdis.nasa.gov/api/area/csv/6089d84d6fde8c91302ceebd9f2fd17c/VIIRS_SNPP_NRT/-73.4,0.6,-59.8,12.5/5",
-  )
-    .then((response) => response.text())
-    .then((data) => {
-      dataJson = csvToJson(data);
-      addMarkersToMap(dataJson);
-    })
-    .catch((error) => console.log(error));
+async function getDataFire() {
+    const textFire = await request("https://firms.modaps.eosdis.nasa.gov/api/area/csv/6089d84d6fde8c91302ceebd9f2fd17c/VIIRS_SNPP_NRT/-73.4,0.6,-59.8,12.5/5", FORMAT_REQUEST.TEXT);
+    return csvToJson(textFire);
 }
 
 function csvToJson(csv) {
@@ -169,14 +137,19 @@ function csvToJson(csv) {
   return result;
 }
 
+// ! Agregar los datos de los incendios al mapa
 
-function addMarkersToMap(data) {
+function addMarkersFireToMap(data) {
+  const dateAct = new Date()
+
   data.forEach((foco) => {
-    let dateInc = foco.acq_date
-    dateInc = dateInc.split('-')
-    let colorMarker = '#ff1500'
-    if(31 - dateInc[2] > 1 && 31 - dateInc[2] <= 2) colorMarker = '#b10101'
-    else if (31 - dateInc[2] > 3) colorMarker = '#500000';
+    const dateFire = new Date(foco.acq_date);
+    const diff = dateAct - dateFire;
+    const dayDiff = Math.floor(diff / (1000 * 60 * 60 * 24));
+
+    let colorMarker = MARKERS_FIRE_COLOR.NEW;
+    if(dayDiff > 1 && dayDiff < 3) colorMarker = MARKERS_FIRE_COLOR.RECENT;
+    else if (dayDiff >= 3) colorMarker = MARKERS_FIRE_COLOR.OLD;
 
     L.circleMarker([foco.latitude, foco.longitude], {
       color: colorMarker,     
@@ -187,13 +160,25 @@ function addMarkersToMap(data) {
   });
 }
 
+// ! Función orquestadora
 
+async function init() {
 
-function init() {
-  getDataFire()
-  // const geoJsonData = getGeoJson('estados_venezuela'); 
-  getGeoJson('estados_venezuela');
-  //loadGeojsonLayer(geoJsonData);
+  let geoJsonData = undefined;
+  try {
+    geoJsonData = await getGeoJson('estados_venezuela');
+    loadGeojsonLayer(geoJsonData);
+  } catch (error) {
+    console.log(error);
+  }
+
+  let jsonFire = undefined;
+  try {
+    jsonFire = await getDataFire()
+    addMarkersFireToMap(jsonFire);
+  } catch (error) {
+    console.log(error);
+  }
 }
 
 init()

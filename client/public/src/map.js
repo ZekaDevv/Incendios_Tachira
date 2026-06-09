@@ -15,7 +15,10 @@ var Stadia_AlidadeSatellite = L.tileLayer(
   ).addTo(map);
 
 
+function changeTileLayer() {
   
+}
+
 // ! Función utilitaria para las request
   
   

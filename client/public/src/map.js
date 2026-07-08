@@ -116,6 +116,8 @@ let dataJson = undefined;
 
 async function getDataFire() {
     const textFire = await request("https://firms.modaps.eosdis.nasa.gov/api/area/csv/6089d84d6fde8c91302ceebd9f2fd17c/VIIRS_SNPP_NRT/-73.4,0.6,-59.8,12.5/5", FORMAT_REQUEST.TEXT);
+    console.log(csvToJson(textFire));
+    
     return csvToJson(textFire);
 }
 
@@ -185,3 +187,4 @@ async function init() {
 }
 
 init()
+1

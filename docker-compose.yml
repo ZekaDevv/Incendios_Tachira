@@ -1,8 +1,8 @@
 services:
   database:
-    image: postgres:15-alpine
-    container_name: incendios_venezuela_db
-    restart: unless-stopped
+    image: postgis/postgis
+    container_name: fire_venezuela_db
+    restart: always
     env_file:
       - .env
     environment:
@@ -12,7 +12,7 @@ services:
     ports:
       - "${DB_PORT_HOST}:${DB_PORT_CONTAINER}"
     volumes:
-      - postgres_data_incendios:/var/lib/postgresql/data
+      - postgres_data_fires:/var/lib/postgresql/data
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME}"]
       interval: 10s
@@ -20,4 +20,4 @@ services:
       retries: 5
 
 volumes:
-  postgres_data_incendios:
+  postgres_data_fires:
